@@ -63,6 +63,9 @@ h3 { font-size: 1.45rem; line-height: 1.22; letter-spacing: -.035em; }
 .tone-1 { background: #e7d6a9; }
 .tone-2 { background: #c8dac9; }
 .tone-3 { background: #c2d9da; }
+.tone-4 { background: #d9cbe3; }
+.tone-5 { background: #e8c6d3; }
+.tone-6 { background: #c9d4ee; }
 .action-content { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
 .location { color: var(--muted); font-size: .8rem; font-weight: 650; }
 .location span { color: var(--accent); font-size: .65rem; }

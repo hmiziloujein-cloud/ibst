@@ -11,7 +11,7 @@ export default function TaskBoard({ keys, tasks, manage = false }) {
   return <div className="board">{keys.map((key, i) => {
     const own = tasks.filter(t => t.commission === key);
     return <section className="column" key={key} aria-labelledby={`col-${key}`}>
-      <h3 id={`col-${key}`} className={`column-title tone-${i % 4}`}>{commissions[key]}</h3>
+      <h3 id={`col-${key}`} className={`column-title tone-${i % 7}`}>{commissions[key]}</h3>
       {own.length === 0 && <p className="muted">Aucune tâche pour le moment.</p>}
       <ul>{own.map(t => <li className={t.done ? 'task done' : 'task'} key={t.id}>
         <p className="task-title">{t.title}</p>
