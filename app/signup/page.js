@@ -1,25 +1,24 @@
-﻿import Link from 'next/link';
-import { signup } from '@/lib/server-actions';
-import SubmitButton from '../SubmitButton';
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import ActionForm from '../components/ActionForm';
+import { signup } from '@/lib/server/auth';
+import { getMember } from '@/lib/session';
 
-const errors = { code: 'Code du club incorrect.', champs: 'Remplissez tous les champs (mot de passe de 8 à 72 caractères).', existe: 'Cet email a déjà un compte.', indisponible: 'Inscription momentanément indisponible.' };
+export const metadata = { title: 'Rejoindre le club' };
 
-export default async function Signup({ searchParams }) {
-  const { erreur } = await searchParams;
+export default async function Signup() {
+  if (await getMember()) redirect('/membres');
   return (
     <div className="auth-wrap">
-      <form action={signup} className="card panel">
+      <ActionForm action={signup} submit="Envoyer ma demande" className="card panel">
         <span className="eyebrow">Espace membres</span>
-        <h1>Créer un compte</h1>
-        <p>Inscription réservée aux membres du club.</p>
-        {errors[erreur] && <p role="alert" className="notice">{errors[erreur]}</p>}
-        <label>Nom<input name="name" autoComplete="name" required /></label>
-        <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+        <h1>Rejoindre le club</h1>
+        <p>Un responsable valide chaque demande avant la première connexion.</p>
+        <label>Nom<input name="name" autoComplete="name" maxLength={100} required /></label>
+        <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
         <label>Mot de passe<input name="password" type="password" minLength={8} maxLength={72} autoComplete="new-password" required /></label>
-        <label>Code du club<input name="code" required /></label>
-        <SubmitButton>Créer mon compte</SubmitButton>
         <p>Déjà inscrit ? <Link href="/login">Se connecter</Link></p>
-      </form>
+      </ActionForm>
     </div>
   );
 }
