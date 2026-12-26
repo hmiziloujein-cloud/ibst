@@ -46,8 +46,8 @@ h3 { font-size: 1.45rem; line-height: 1.22; letter-spacing: -.035em; }
 .hero-copy h1 em { color: var(--accent); font-weight: 400; }
 .hero-description { color: #425b54; font-size: clamp(1rem, 1.4vw, 1.22rem); max-width: 42ch; }
 .hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.8rem; }
-.button, .btn, .card button, form button:not(.nav-button) { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; background: var(--ink); color: #fffdf8; border: 1px solid var(--ink); padding: .78rem 1.25rem; border-radius: 8px; font-weight: 700; text-decoration: none; line-height: 1.35; }
-.button:hover, .btn:hover, .card button:hover, form button:not(.nav-button):hover { background: #28534e; }
+.button, .btn, .card button:not(.icon-btn, .danger-btn), form button:not(.nav-button, .icon-btn, .danger-btn) { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; background: var(--ink); color: #fffdf8; border: 1px solid var(--ink); padding: .78rem 1.25rem; border-radius: 8px; font-weight: 700; text-decoration: none; line-height: 1.35; }
+.button:hover, .btn:hover, .card button:not(.icon-btn, .danger-btn):hover, form button:not(.nav-button, .icon-btn, .danger-btn):hover { background: #28534e; }
 .button-small { font-size: .9rem; padding: .65rem .95rem; }
 .text-link { color: var(--ink); display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .95rem; text-decoration: none; }
 .hero-visual { position: relative; min-height: 360px; background: #eaddbf; overflow: hidden; }
@@ -135,7 +135,6 @@ textarea { resize: vertical; }
 .publication { padding: 1rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .publication p { color: var(--muted); font-size: .9rem; }
 .publication-actions { display: flex; align-items: center; gap: 1rem; margin-top: .5rem; }
-.publication-actions .text-button { color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; }
 .auth-wrap { min-height: 52vh; display: grid; place-items: center; }
 .auth-wrap .card h1 { font-size: clamp(2.5rem, 5vw, 3.7rem); }
 button:disabled { opacity: .65; cursor: wait; }
@@ -166,7 +165,6 @@ button:disabled { opacity: .65; cursor: wait; }
 .publication summary { cursor: pointer; margin-top: .6rem; font-size: .9rem; }
 .publication details form { max-width: 360px; margin-top: .6rem; }
 .publication-actions { flex-wrap: wrap; }
-form .publication-actions .text-button, .publication-actions form button.text-button, form.publication-actions button.text-button { color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; font-weight: 650; }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; }
 .wide-photo { width: 100%; height: clamp(240px, 45vw, 520px); object-fit: cover; object-position: 50% 70%; border-radius: 16px; margin-bottom: 1rem; }
 .prose h2 { font-size: 1.8rem; margin: 2rem 0 .6rem; }
@@ -210,3 +208,14 @@ fieldset { border: 1px solid var(--line); border-radius: 8px; display: grid; gap
 @media (max-width: 760px) { .search { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
 .stat-grid { margin-bottom: 1rem; }
+
+/* Boutons d'action en pictogramme : cible de 40 px, contour discret, rouge pour supprimer. */
+.icon-btn { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: .65rem; background: transparent; color: var(--accent); cursor: pointer; transition: background-color .15s, border-color .15s; }
+.icon-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); border-color: currentColor; }
+.icon-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.icon-btn:disabled { opacity: .5; cursor: wait; }
+.icon-btn .icon { width: 1.15rem; height: 1.15rem; }
+.icon-btn.danger, .btn.danger-btn { color: #b3261e; }
+.btn.danger-btn, .btn.danger-btn:hover { background: transparent; border: 1px solid currentColor; }
+.btn.danger-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.publication-actions { gap: .5rem; }

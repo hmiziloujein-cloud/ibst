@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from './Icon';
 import SubmitButton from './SubmitButton';
 import { commissions } from '@/lib/commissions';
 import { formatDay, today } from '@/lib/format';
@@ -18,9 +19,9 @@ export default function TaskBoard({ keys, tasks, manage = false }) {
         {t.done ? <span className="badge ok">Terminée</span>
           : t.deadline < now && <span className="badge late">En retard</span>}
         {manage && <div className="publication-actions">
-          <form action={toggleTask.bind(null, t.id)}><SubmitButton className="text-button">{t.done ? 'Rouvrir' : 'Terminer'}</SubmitButton></form>
-          <Link href={`/membres/taches?modifier=${t.id}`}>Modifier</Link>
-          <form action={deleteTask.bind(null, t.id)}><SubmitButton className="text-button" confirm={`Supprimer « ${t.title} » ?`}>Supprimer</SubmitButton></form>
+          <form action={toggleTask.bind(null, t.id)}><SubmitButton icon={t.done ? 'undo' : 'check'} label={`${t.done ? 'Rouvrir' : 'Terminer'} « ${t.title} »`} /></form>
+          <Link className="icon-btn" href={`/membres/taches?modifier=${t.id}`} aria-label={`Modifier « ${t.title} »`} title="Modifier"><Icon name="edit" /></Link>
+          <form action={deleteTask.bind(null, t.id)}><SubmitButton icon="trash" label={`Supprimer « ${t.title} »`} confirm={`Supprimer « ${t.title} » ?`} /></form>
         </div>}
       </li>)}</ul>
     </section>;

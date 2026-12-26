@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from '../../components/Icon';
 import ActionForm from '../../components/ActionForm';
 import PageHeading from '../../components/PageHeading';
 import SubmitButton from '../../components/SubmitButton';
@@ -32,9 +33,9 @@ export default async function ManageActions({ searchParams }) {
         {actions.map(a => <div className="publication" key={a.id}>
           <h3>{a.title}</h3><p>{a.place}</p>
           <div className="publication-actions">
-            <Link href={`/membres/actions?modifier=${a.id}`}>Modifier</Link>
+            <Link className="icon-btn" href={`/membres/actions?modifier=${a.id}`} aria-label={`Modifier « ${a.title} »`} title="Modifier"><Icon name="edit" /></Link>
             <form action={deleteAction.bind(null, a.id)}>
-              <SubmitButton className="text-button" confirm={`Supprimer « ${a.title} » ?`}>Supprimer</SubmitButton>
+              <SubmitButton icon="trash" label={`Supprimer « ${a.title} »`} confirm={`Supprimer « ${a.title} » ?`} />
             </form>
           </div>
         </div>)}

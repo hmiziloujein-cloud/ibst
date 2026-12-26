@@ -17,8 +17,8 @@ export default async function Messages() {
         <p>{m.name} · <a href={`mailto:${m.email}`}>{m.email}</a> · {formatDateTime(m.created_at)}</p>
         <p className="pre">{m.body}</p>
         <div className="publication-actions">
-          {!m.is_read && <form action={markRead.bind(null, m.id)}><SubmitButton className="text-button">Marquer comme lu</SubmitButton></form>}
-          <form action={deleteMessage.bind(null, m.id)}><SubmitButton className="text-button" confirm="Supprimer ce message ?">Supprimer</SubmitButton></form>
+          {!m.is_read && <form action={markRead.bind(null, m.id)}><SubmitButton icon="check" label="Marquer comme lu" /></form>}
+          <form action={deleteMessage.bind(null, m.id)}><SubmitButton icon="trash" label="Supprimer le message" confirm="Supprimer ce message ?" /></form>
         </div>
       </article>)}
     </section>

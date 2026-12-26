@@ -40,7 +40,7 @@ export default async function MemberProfile({ params }) {
                     <SubmitButton confirm={`Changer le rôle de ${m.name} ?`}>{m.role === 'admin' ? 'Retirer les droits admin' : 'Nommer admin'}</SubmitButton>
                   </form>}
               <form action={removeMember.bind(null, m.id)}>
-                <SubmitButton className="text-button" confirm={`Supprimer le compte de ${m.name} ?`}>{m.status === 'pending' ? 'Refuser' : 'Supprimer le compte'}</SubmitButton>
+                <SubmitButton className="btn danger-btn" confirm={`Supprimer le compte de ${m.name} ?`}>{m.status === 'pending' ? 'Refuser' : 'Supprimer le compte'}</SubmitButton>
               </form>
             </div>
             {m.status === 'active' && <details>
@@ -59,7 +59,7 @@ export default async function MemberProfile({ params }) {
           {m.entries.filter(e => e.kind === kind).map(e => <div className="publication" key={e.id}>
             <h3>{e.title}</h3>{e.day && <p>{formatDay(e.day)}</p>}
             <form action={removeEntry.bind(null, e.id)} className="publication-actions">
-              <SubmitButton className="text-button" confirm={`Retirer « ${e.title} » ?`}>Retirer</SubmitButton>
+              <SubmitButton icon="trash" label={`Retirer « ${e.title} »`} confirm={`Retirer « ${e.title} » ?`} />
             </form>
           </div>)}
           <ActionForm action={addEntry} submit="Ajouter" className="stack">

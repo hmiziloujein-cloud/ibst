@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from '../../components/Icon';
 import ActionForm from '../../components/ActionForm';
 import PageHeading from '../../components/PageHeading';
 import SubmitButton from '../../components/SubmitButton';
@@ -34,7 +35,7 @@ export default async function ManageEvents({ searchParams }) {
           {registrations.map(r => <div className="publication" key={r.id}>
             <h3>{r.name}</h3><p><a href={`mailto:${r.email}`}>{r.email}</a></p>
             <form action={deleteRegistration.bind(null, r.id)} className="publication-actions">
-              <SubmitButton className="text-button" confirm={`Retirer ${r.name} ?`}>Retirer</SubmitButton>
+              <SubmitButton icon="trash" label={`Retirer ${r.name}`} confirm={`Retirer ${r.name} ?`} />
             </form>
           </div>)}
         </section>}
@@ -44,9 +45,9 @@ export default async function ManageEvents({ searchParams }) {
           {events.map(e => <div className="publication" key={e.id}>
             <h3>{e.title}</h3><p>{formatDay(e.day)} · {e.place}</p>
             <div className="publication-actions">
-              <Link href={`/membres/evenements?modifier=${e.id}`}>Modifier</Link>
+              <Link className="icon-btn" href={`/membres/evenements?modifier=${e.id}`} aria-label={`Modifier « ${e.title} »`} title="Modifier"><Icon name="edit" /></Link>
               <form action={deleteEvent.bind(null, e.id)}>
-                <SubmitButton className="text-button" confirm={`Supprimer « ${e.title} » ?`}>Supprimer</SubmitButton>
+                <SubmitButton icon="trash" label={`Supprimer « ${e.title} »`} confirm={`Supprimer « ${e.title} » ?`} />
               </form>
             </div>
           </div>)}
