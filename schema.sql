@@ -51,11 +51,6 @@ create table if not exists messages (
   is_read boolean not null default false,
   created_at timestamptz default now()
 );
-create table if not exists rate_limits (
-  key text primary key,
-  hits integer not null,
-  reset_at timestamptz not null
-);
 create table if not exists meta (key text primary key);
 -- Coordonnées modifiables depuis l'espace membres.
 create table if not exists settings (key text primary key, value text not null);
